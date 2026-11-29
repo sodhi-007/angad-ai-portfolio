@@ -1,3 +1,5 @@
+import { filmGallery } from "./film-gallery.js";
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const menuButton = document.querySelector(".menu-button");
 const menu = document.querySelector("#site-menu");
@@ -14,6 +16,7 @@ const submitButton = form.querySelector("button");
 const portraitPhoto = document.querySelector(".portrait-photo");
 let history = [];
 let currentLanguage = "en";
+const renderFilm = filmGallery(document.getElementById("photography"));
 let chatMode = "checking";
 
 const french = {
@@ -25,8 +28,8 @@ const french = {
   navEducation: "Formation",
   navContact: "Contact",
   aboutLabel: "À propos",
-  aboutTitle: "Je conçois et j’évalue des systèmes d’IA pour la production.",
-  aboutP1: "Je suis ingénieur en IA appliquée, spécialisé en RAG de production, systèmes agentiques et évaluation des LLM. Chez CIMA+, j’ai livré un agent de connaissances bilingue utilisé par plus de 700 employés et construit la recherche sur plus de 10 000 pages de documents d’ingénierie dans Azure.",
+  aboutTitle: "Bonjour, je m’appelle Angad Singh Sodhi.",
+  aboutP1: "Je suis ingénieur en IA appliquée à Montréal. Chez CIMA+, j’ai créé un assistant bilingue qui a aidé plus de 700 collègues à trouver des réponses dans des documents d’ingénierie. Ce que je préfère, c’est remonter d’une réponse à ses sources pour comprendre ce qui a échappé au système.",
   aboutP2: "Je termine une maîtrise en génie logiciel à l’Université Concordia et je recherche un poste à temps plein en IA/ML après l’obtention de mon diplôme en décembre 2026.",
   experienceLabel: "Expérience",
   experienceTitle: "L’IA en production, conçue de bout en bout.",
@@ -42,10 +45,11 @@ const french = {
   jioDetail3: "Réduction de 70 % de l’exposition aux vulnérabilités zero-day",
   ibmRole: "Stagiaire",
   ibmDescription: "Création d’une plateforme de commerce électronique composée de cinq services avec Java, Spring Boot, Docker et Jenkins.",
+  projectsLead: "Voici quelques projets sur lesquels j’ai travaillé. Vous en trouverez d’autres sur mon",
+  aboutFilm: "En dehors du travail, je fais de la photo argentique. Mon regard s’arrête souvent sur une silhouette urbaine, un bout de sentier ou la lumière à travers les arbres. Voici quelques-unes de mes photos préférées.",
+  filmTitle: "Photographie argentique",
+  filmPrevious: "Précédent", filmNext: "Suivant", filmClose: "Fermer",
   projectsLabel: "Projets",
-  projectWebsite: "Ouvrir le site",
-  projectRepository: "Voir sur GitHub",
-  projectClose: "Fermer",
   projectsTitle: "Projets sélectionnés de mon CV coop.",
   projectsDescription: "Projets universitaires en chaîne de blocs, ingénierie dorsale et logiciels quantitatifs. D’autres travaux sont disponibles sur <a href=\"https://github.com/sodhi-007\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.",
   skillsLabel: "Compétences",
@@ -74,6 +78,7 @@ const french = {
 // French versions of the text that renderPortfolio() pulls from data/portfolio.json.
 // Keys must match the English text in the JSON exactly; anything missing falls back to English.
 const frenchContent = new Map([
+  ["I’m an applied AI engineer based in Montréal. At CIMA+, I built a bilingual assistant that helped more than 700 colleagues find answers in engineering documents. My favorite part of that work is tracing an answer back to its sources and figuring out what the system missed.", "Je suis ingénieur en IA appliquée à Montréal. Chez CIMA+, j’ai créé un assistant bilingue qui a aidé plus de 700 collègues à trouver des réponses dans des documents d’ingénierie. Ce que je préfère, c’est remonter d’une réponse à ses sources pour comprendre ce qui a échappé au système."],
   ["Artificial Intelligence Intern", "Stagiaire en intelligence artificielle"],
   ["Deputy Manager, Cybersecurity", "Gestionnaire adjoint, cybersécurité"],
   ["Intern", "Stagiaire"],
@@ -252,22 +257,6 @@ const projectCovers = new Map([
   ["Blockchain Crowdfunding", "blockchain"], ["Angad AI Portfolio", "portfolio"]
 ]);
 
-function projectLink(value) {
-  if (typeof value !== "string" || !value.trim()) return null;
-  let url;
-  try { url = new URL(value, document.baseURI); } catch { return null; }
-  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
-
-  const isRepository = url.hostname === "github.com";
-  const key = isRepository ? "projectRepository" : "projectWebsite";
-  const label = isRepository ? "View on GitHub" : "Open website";
-  const link = makeElement("a", "project-link", currentLanguage === "fr" ? french[key] : label);
-  link.href = url.href;
-  link.dataset.i18n = key;
-  textOriginals.set(link, label);
-  return link;
-}
-
 function renderProjects(projects) {
   const grid = document.querySelector(".project-grid");
   grid.replaceChildren();
@@ -277,36 +266,20 @@ function renderProjects(projects) {
       cluster = makeElement("div", "project-cluster");
       grid.append(cluster);
     }
-    const id = `project-details-${index}`;
-    const cover = projectCovers.get(item.id || item.name) || "portfolio";
-    const trigger = makeElement("button", "project-pair");
-    trigger.type = "button";
-    trigger.setAttribute("popovertarget", id);
-    trigger.setAttribute("aria-haspopup", "dialog");
+    const link = makeElement("a", "project-pair");
+    link.href = item.url;
     const image = makeElement("span", "project-image");
-    image.dataset.cover = cover;
+    image.dataset.cover = projectCovers.get(item.id || item.name) || "portfolio";
     image.setAttribute("aria-hidden", "true");
-    trigger.append(image, setBilingual(makeElement("span", "project-name"), item.name));
-    cluster.append(trigger);
-
-    const detail = makeElement("article", "project-detail");
-    detail.id = id;
-    detail.setAttribute("popover", "auto");
-    detail.setAttribute("role", "dialog");
-    detail.setAttribute("aria-labelledby", `${id}-title`);
-    const close = setBilingual(makeElement("button", "project-close"), "Close", french.projectClose);
-    close.type = "button";
-    close.setAttribute("popovertarget", id);
-    close.setAttribute("popovertargetaction", "hide");
-    const title = setBilingual(makeElement("h3"), item.name);
-    title.id = `${id}-title`;
-    detail.append(close, title);
-    if (item.dates) detail.append(setBilingual(makeElement("small"), item.dates));
-    detail.append(setBilingual(makeElement("p"), item.description || ""));
-    if (item.stack?.length) detail.append(setBilingual(makeElement("small"), item.stack.join(" · "), item.stack.map(toFrench).join(" · ")));
-    const link = projectLink(item.url);
-    if (link) detail.append(link);
-    grid.append(detail);
+    if (item.image) {
+      const custom = makeElement("img");
+      custom.alt = "";
+      custom.loading = "lazy";
+      custom.src = item.image + "?thumb";
+      image.append(custom);
+    }
+    link.append(image, setBilingual(makeElement("span", "project-name"), item.name));
+    cluster.append(link);
   });
 }
 
@@ -339,6 +312,8 @@ function renderPortfolio(data) {
   });
 
   renderProjects(data.projects || []);
+  renderFilm(data.photography);
+  document.querySelector("[data-projects-github]").href = data.contact?.github || "https://github.com/sodhi-007";
 
   const skillLines = document.querySelector(".skill-lines");
   skillLines.replaceChildren();
@@ -373,9 +348,12 @@ function renderPortfolio(data) {
   if (socialLinks[0]) socialLinks[0].href = contact.linkedin || "#";
   if (socialLinks[1]) socialLinks[1].href = contact.github || "#";
 
-  const sectionIds = ["about", "experience", "projects", "skills", "education", "contact"];
-  const order = site.sectionOrder || sectionIds;
+  const sectionIds = ["about", "experience", "projects", "photography", "skills", "education", "contact"];
+  const order = [...(site.sectionOrder || sectionIds)];
+  if (!order.includes("photography")) order.splice(order.indexOf("projects") + 1, 0, "photography");
   const hidden = new Set(site.hiddenSections || []);
+  if (!data.photography?.photos?.length && !data.photography?.camera) hidden.add("photography");
+  if (!data.projects?.length) hidden.add("projects");
   const main = document.querySelector("main");
   order.forEach((id) => { const section = document.getElementById(id); if (section) { section.hidden = hidden.has(id); main.append(section); } });
   sectionIds.forEach((id) => { const link = menu.querySelector(`a[href="#${id}"]`); if (link) link.hidden = hidden.has(id); });

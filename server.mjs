@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { buildRagIndex, localRagAnswer, resolveChatQuery, retrieve } from "./lib/rag.mjs";
@@ -11,6 +11,7 @@ import { KnowledgeStore, knowledgeChunks } from "./lib/knowledge-store.mjs";
 import { extractDocument } from "./lib/document-extractor.mjs";
 import { validateEvalDashboard } from "./lib/eval-dashboard.mjs";
 import { evalCases } from "./lib/eval-cases.mjs";
+import { galleryProjects } from "./lib/project-links.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const publicDirectory = join(root, "public");
@@ -44,6 +45,7 @@ const profilePhotoAsset = "profile-photo";
 const evalDashboardSetting = "rag_eval_dashboard";
 const evalDashboardFile = join(root, "artifacts", "eval", "rag-judge", "dashboard.json");
 const evalDashboardMaxBytes = 256_000;
+const mediaPath = /^\/media\/(film-\d{2}|[a-f0-9]{64})$/;
 
 function normalizePortfolio(value) {
   // Older portal uploads pointed at files written to the server's disk, which do not survive restarts.
@@ -152,6 +154,10 @@ function validatePortfolio(value) {
   if (!value.identity || typeof value.identity.name !== "string" || !value.identity.name.trim()) throw new Error("A profile name is required.");
   for (const key of ["experience", "projects", "education", "certifications", "languages"]) if (!Array.isArray(value[key])) throw new Error(`${key} must be a list.`);
   if (!value.skills || typeof value.skills !== "object" || Array.isArray(value.skills)) throw new Error("Skills must be grouped by category.");
+  if (value.photography && (!Array.isArray(value.photography.photos) ||
+      value.photography.photos.some((photo) => !photo || !mediaPath.test(photo.src) || typeof photo.alt !== "string") ||
+      (value.photography.camera && !mediaPath.test(value.photography.camera)))) throw new Error("Invalid film gallery.");
+  if (value.projects.some((item) => item.image && !mediaPath.test(item.image))) throw new Error("Invalid project image.");
   const serialized = JSON.stringify(value);
   if (Buffer.byteLength(serialized) > 250_000) throw new Error("Portfolio data is too large.");
   return JSON.parse(serialized);
@@ -589,6 +595,17 @@ async function handleAdmin(request, response, url) {
     await rebuildRagIndex();
     return sendJson(response, 200, { ok: true, item, knowledge: await knowledgeStore.list(), rag: { mode: ragIndex.mode, chunks: ragIndex.chunks.length } });
   }
+  if (url.pathname === "/api/admin/images" && request.method === "POST") {
+    const { dataUrl } = await readJsonBody(request, 8_100_000);
+    const match = /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(dataUrl);
+    const image = match && Buffer.from(match[1], "base64");
+    if (!image || image.length > 6_000_000 || image[0] !== 0xff || image[1] !== 0xd8 || image[2] !== 0xff) {
+      return sendJson(response, 400, { error: "Choose an image that can be saved as a JPEG up to 6 MB." });
+    }
+    const key = createHash("sha256").update(image).digest("hex");
+    await knowledgeStore.putAsset(key, "image/jpeg", image);
+    return sendJson(response, 201, { src: `/media/${key}` });
+  }
   if (url.pathname === "/api/admin/profile" && request.method === "POST") {
     const body = await readJsonBody(request, 9_000_000);
     const match = String(body.dataUrl || "").match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/);
@@ -614,6 +631,31 @@ async function serveProfilePhoto(request, response) {
   return response.end(photo.data);
 }
 
+async function serveMedia(request, response, url) {
+  const key = mediaPath.exec(url.pathname)?.[1];
+  const album = portfolio.photography;
+  const inGallery = !portfolio.site?.hiddenSections?.includes("photography") &&
+    (album?.camera === url.pathname || album?.photos?.some((photo) => photo.src === url.pathname));
+  const onProject = !portfolio.site?.hiddenSections?.includes("projects") &&
+    galleryProjects(portfolio.projects).some((item) => item.image === url.pathname);
+  if (!key || (!inGallery && !onProject && !isAdmin(request))) {
+    return sendJson(response, 404, { error: "Image not found." });
+  }
+  let asset;
+  if (key.startsWith("film-")) {
+    const thumb = url.searchParams.has("thumb") ? "-thumb" : "";
+    const data = await readFile(join(root, "data", "film", `${key}${thumb}.webp`)).catch((error) => {
+      if (error.code !== "ENOENT") throw error;
+    });
+    if (data) asset = { data, mimeType: "image/webp" };
+  } else {
+    asset = await knowledgeStore.getAsset(key);
+  }
+  if (!asset) return sendJson(response, 404, { error: "Image not found." });
+  response.writeHead(200, { ...securityHeaders(asset.mimeType), "Cache-Control": "private, no-cache", "Content-Length": asset.data.length });
+  return response.end(request.method === "HEAD" ? undefined : asset.data);
+}
+
 async function serveStatic(request, response, url) {
   const pathname = url.pathname === "/" ? "/index.html" : url.pathname;
   const safePath = normalize(pathname).replace(/^(\.\.[/\\])+/, "");
@@ -636,7 +678,10 @@ const server = createServer(async (request, response) => {
   try {
     if (url.pathname === "/api/health" && request.method === "GET") return sendJson(response, 200, { ok: true, chatMode: process.env.OPENAI_API_KEY ? "ai" : "retrieval", retrievalMode: ragIndex.mode, chunks: ragIndex.chunks.length, storage: { driver: storageDriver, durable: durableStorage, connected: await knowledgeStore.health() } });
     if (url.pathname === "/profile-photo" && ["GET", "HEAD"].includes(request.method)) return await serveProfilePhoto(request, response);
-    if (url.pathname === "/api/portfolio" && request.method === "GET") return sendJson(response, 200, { portfolio, updatedAt: Date.now() });
+    if (url.pathname.startsWith("/media/") && ["GET", "HEAD"].includes(request.method)) return await serveMedia(request, response, url);
+    if (url.pathname === "/api/portfolio" && request.method === "GET") {
+      return sendJson(response, 200, { portfolio: { ...portfolio, projects: galleryProjects(portfolio.projects) }, updatedAt: Date.now() });
+    }
     if (url.pathname === "/api/chat" && request.method === "POST") return await handleChat(request, response);
     if (url.pathname.startsWith("/api/eval/")) return await handleHostedEval(request, response, url);
     if (url.pathname.startsWith("/api/admin/")) return await handleAdmin(request, response, url);

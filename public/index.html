@@ -16,8 +16,8 @@
     <meta property="og:image:alt" content="Portrait of Angad Singh Sodhi" />
     <meta name="twitter:card" content="summary" />
     <title>Angad Singh Sodhi · Applied AI Engineer</title>
-    <link rel="stylesheet" href="/styles.css?v=13" />
-    <script src="/app.js?v=13" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=15" />
+    <script type="module" src="/app.js?v=15"></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -38,8 +38,9 @@
         <a href="#about"><span>01</span><b data-i18n="navAbout">About</b></a>
         <a href="#experience"><span>02</span><b data-i18n="navExperience">Experience</b></a>
         <a href="#projects"><span>03</span><b data-i18n="navProjects">Projects</b></a>
-        <a href="#education"><span>04</span><b data-i18n="navEducation">Education</b></a>
-        <a href="#contact"><span>05</span><b data-i18n="navContact">Contact</b></a>
+        <a href="#photography"><span>04</span><b data-i18n="filmTitle">Film photography</b></a>
+        <a href="#education"><span>05</span><b data-i18n="navEducation">Education</b></a>
+        <a href="#contact"><span>06</span><b data-i18n="navContact">Contact</b></a>
       </nav>
     </header>
 
@@ -48,9 +49,10 @@
         <p class="section-label reveal" data-i18n="aboutLabel">About Me</p>
         <div class="portrait-mark reveal"><img class="portrait-photo" src="/profile-headshot.jpg?v=1" alt="Portrait of Angad Singh Sodhi" width="400" height="400" hidden /><span aria-hidden="true">AS</span></div>
         <div class="about-copy reveal">
-          <h1 id="about-title" data-i18n="aboutTitle">I build and evaluate AI systems for production.</h1>
-          <p data-i18n="aboutP1">I’m an applied AI engineer focused on production RAG, agentic systems, and LLM evaluation. At CIMA+, I shipped a bilingual knowledge agent used by 700+ employees and built retrieval over 10,000+ engineering-document pages on Azure.</p>
+          <h1 id="about-title" data-i18n="aboutTitle">Hi, I’m Angad Singh Sodhi.</h1>
+          <p data-i18n="aboutP1">I’m an applied AI engineer based in Montréal. At CIMA+, I built a bilingual assistant that helped more than 700 colleagues find answers in engineering documents. My favorite part of that work is tracing an answer back to its sources and figuring out what the system missed.</p>
           <p data-i18n="aboutP2">I’m completing an MEng in Software Engineering at Concordia University and looking for full-time AI/ML roles after graduating in December 2026.</p>
+          <p data-i18n="aboutFilm">Away from the keyboard, I shoot film. I’m usually drawn to a skyline, a stretch of trail, or the light coming through the trees. Some of my favorite frames are below.</p>
         </div>
       </section>
 
@@ -85,58 +87,29 @@
 
       <section class="section" id="projects" aria-labelledby="projects-title">
         <h2 class="section-label" id="projects-title" data-i18n="projectsLabel">Projects</h2>
+        <p class="section-description projects-copy"><span data-i18n="projectsLead">Here are some projects I've worked on. You can find more on my</span> <a href="https://github.com/sodhi-007" data-projects-github>GitHub</a>.</p>
         <div class="project-grid">
           <div class="project-cluster">
-            <button class="project-pair" type="button" popovertarget="project-details-0" aria-haspopup="dialog"><span class="project-image" data-cover="posture" aria-hidden="true"></span><span class="project-name">Posture Buddy</span></button>
-            <button class="project-pair" type="button" popovertarget="project-details-1" aria-haspopup="dialog"><span class="project-image" data-cover="relay" aria-hidden="true"></span><span class="project-name">RelayQuote</span></button>
-            <button class="project-pair" type="button" popovertarget="project-details-2" aria-haspopup="dialog"><span class="project-image" data-cover="university" aria-hidden="true"></span><span class="project-name">University Information Hub</span></button>
-            <button class="project-pair" type="button" popovertarget="project-details-3" aria-haspopup="dialog"><span class="project-image" data-cover="finance" aria-hidden="true"></span><span class="project-name">Quantitative Portfolio Manager</span></button>
-            <button class="project-pair" type="button" popovertarget="project-details-4" aria-haspopup="dialog"><span class="project-image" data-cover="blockchain" aria-hidden="true"></span><span class="project-name">Blockchain Crowdfunding</span></button>
-            <button class="project-pair" type="button" popovertarget="project-details-5" aria-haspopup="dialog"><span class="project-image" data-cover="portfolio" aria-hidden="true"></span><span class="project-name">Angad AI Portfolio</span></button>
+            <a class="project-pair" href="https://github.com/sodhi-007/posture-buddy"><span class="project-image" data-cover="posture" aria-hidden="true"></span><span class="project-name">Posture Buddy</span></a>
+            <a class="project-pair" href="https://api-production-7a272805.up.railway.app/docs"><span class="project-image" data-cover="relay" aria-hidden="true"></span><span class="project-name">RelayQuote</span></a>
+            <a class="project-pair" href="https://github.com/sodhi-007/HQM-Info"><span class="project-image" data-cover="finance" aria-hidden="true"></span><span class="project-name">Quantitative Portfolio Manager</span></a>
+            <a class="project-pair" href="https://angad-portfolio.onrender.com/#about"><span class="project-image" data-cover="portfolio" aria-hidden="true"></span><span class="project-name">Angad AI Portfolio</span></a>
           </div>
-          <article class="project-detail" id="project-details-0" popover="auto" role="dialog" aria-labelledby="project-details-0-title">
-            <button class="project-close" type="button" popovertarget="project-details-0" popovertargetaction="hide" data-i18n="projectClose">Close</button>
-            <h3 id="project-details-0-title">Posture Buddy</h3>
-            <p>Teabing, a little rigatoni character, reminds you to take a break and guides you through a ten-second stretch. The timer and character live in a single HTML file.</p>
-            <small>JavaScript · SVG · CSS · localStorage</small>
-            <a class="project-link" href="https://github.com/sodhi-007/posture-buddy" data-i18n="projectRepository">View on GitHub</a>
-          </article>
-          <article class="project-detail" id="project-details-1" popover="auto" role="dialog" aria-labelledby="project-details-1-title">
-            <button class="project-close" type="button" popovertarget="project-details-1" popovertargetaction="hide" data-i18n="projectClose">Close</button>
-            <h3 id="project-details-1-title">RelayQuote</h3>
-            <p>An SMS agent collects six fields for an Ontario auto insurance pre-quote. It remembers the conversation between texts and hands advice requests to a licensed broker.</p>
-            <small>Python · FastAPI · PostgreSQL · Twilio</small>
-            <a class="project-link" href="https://github.com/sodhi-007/relayquote-sms-agent" data-i18n="projectRepository">View on GitHub</a>
-          </article>
-          <article class="project-detail" id="project-details-2" popover="auto" role="dialog" aria-labelledby="project-details-2-title">
-            <button class="project-close" type="button" popovertarget="project-details-2" popovertargetaction="hide" data-i18n="projectClose">Close</button>
-            <h3 id="project-details-2-title">University Information Hub</h3>
-            <small>July 2022 – September 2022</small>
-            <p>Developed and deployed a Django information system that helps university students stay current with activities.</p>
-            <small>Django · Backend engineering · Database management · Deployment</small>
-          </article>
-          <article class="project-detail" id="project-details-3" popover="auto" role="dialog" aria-labelledby="project-details-3-title">
-            <button class="project-close" type="button" popovertarget="project-details-3" popovertargetaction="hide" data-i18n="projectClose">Close</button>
-            <h3 id="project-details-3-title">Quantitative Portfolio Manager</h3>
-            <small>November 2022 – February 2023</small>
-            <p>Designed a Python portfolio manager based on a high quantitative momentum investing strategy.</p>
-            <small>Python · Jupyter · Financial modelling · Data analysis</small>
-          </article>
-          <article class="project-detail" id="project-details-4" popover="auto" role="dialog" aria-labelledby="project-details-4-title">
-            <button class="project-close" type="button" popovertarget="project-details-4" popovertargetaction="hide" data-i18n="projectClose">Close</button>
-            <h3 id="project-details-4-title">Blockchain Crowdfunding</h3>
-            <small>March 2022 – May 2023</small>
-            <p>Built a decentralized crowdfunding platform and deployed Solidity-based smart contracts.</p>
-            <small>Solidity · Smart contracts · Blockchain · DApps</small>
-          </article>
-          <article class="project-detail" id="project-details-5" popover="auto" role="dialog" aria-labelledby="project-details-5-title">
-            <button class="project-close" type="button" popovertarget="project-details-5" popovertargetaction="hide" data-i18n="projectClose">Close</button>
-            <h3 id="project-details-5-title">Angad AI Portfolio</h3>
-            <p>I built this portfolio with a chatbot that answers questions about my work using curated sources, and an owner portal for updating the site and its knowledge library.</p>
-            <small>RAG · Node.js · SQLite</small>
-            <a class="project-link" href="./#about" data-i18n="projectWebsite">Open website</a>
-          </article>
         </div>
+      </section>
+
+      <section class="section" id="photography" aria-labelledby="photography-title" hidden>
+        <h2 class="section-label" id="photography-title" data-i18n="filmTitle">Film photography</h2>
+        <div class="film-grid" data-film-grid></div>
+        <nav class="film-pages" aria-label="Gallery pages" data-film-pages hidden>
+          <button type="button" data-film-prev data-i18n="filmPrevious">Previous</button>
+          <span data-film-count aria-live="polite"></span>
+          <button type="button" data-film-next data-i18n="filmNext">Next</button>
+        </nav>
+        <dialog class="film-dialog" data-film-dialog aria-labelledby="film-caption">
+          <button type="button" data-film-close data-i18n="filmClose">Close</button>
+          <figure><img alt="" /><figcaption id="film-caption"></figcaption></figure>
+        </dialog>
       </section>
 
       <section class="section skills-section" id="skills" aria-labelledby="skills-title">

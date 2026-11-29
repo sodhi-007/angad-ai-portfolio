@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Angad Portfolio Studio</title>
-    <link rel="stylesheet" href="/admin.css?v=1" />
+    <link rel="stylesheet" href="/admin.css?v=2" />
     <link rel="stylesheet" href="/admin-knowledge.css?v=1" />
     <link rel="stylesheet" href="/admin-eval.css?v=1" />
-    <script src="/admin.js?v=5" defer></script>
+    <script src="/admin.js?v=7" defer></script>
   </head>
   <body>
     <header class="studio-header">
@@ -27,7 +27,7 @@
 
       <div class="studio" data-studio hidden>
         <aside class="studio-nav">
-          <a href="#overview">Overview</a><a href="#rag-eval">RAG metrics</a><a href="#layout">Layout</a><a href="#profile">Profile</a><a href="#knowledge">Knowledge</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+          <a href="#overview">Overview</a><a href="#rag-eval">RAG metrics</a><a href="#layout">Layout</a><a href="#profile">Profile</a><a href="#knowledge">Knowledge</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#photography">Film photography</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
         </aside>
 
         <div class="studio-content">
@@ -109,6 +109,13 @@
 
           <section class="panel" id="experience"><div class="panel-heading"><div><span class="eyebrow">CAREER</span><h2>Experience</h2></div><button type="button" class="add-button" data-add="experience">+ Add role</button></div><div class="repeater" data-repeater="experience"></div></section>
           <section class="panel" id="projects"><div class="panel-heading"><div><span class="eyebrow">WORK</span><h2>Projects</h2></div><button type="button" class="add-button" data-add="projects">+ Add project</button></div><div class="repeater" data-repeater="projects"></div></section>
+          <section class="panel" id="photography">
+            <div class="panel-heading"><h2>Film photography</h2></div>
+            <div data-camera-editor></div>
+            <label>Add film photos<input type="file" multiple accept="image/*" data-film-files /></label>
+            <p role="status" data-film-status></p>
+            <div class="film-editor-list" data-film-list></div>
+          </section>
           <section class="panel" id="skills"><div class="panel-heading"><div><span class="eyebrow">STACK</span><h2>Skills</h2></div><button type="button" class="add-button" data-add="skills">+ Add category</button></div><div class="repeater" data-repeater="skills"></div></section>
           <section class="panel" id="education"><div class="panel-heading"><div><span class="eyebrow">BACKGROUND</span><h2>Education</h2></div><button type="button" class="add-button" data-add="education">+ Add education</button></div><div class="repeater" data-repeater="education"></div><div class="field-grid two secondary-fields"><label>Certifications <small>one per line</small><textarea rows="5" data-list-field="certifications"></textarea></label><label>Languages <small>one per line</small><textarea rows="5" data-list-field="languages"></textarea></label></div></section>
           <section class="panel" id="contact"><div class="panel-heading"><div><span class="eyebrow">CONNECT</span><h2>Contact</h2></div><p>Only publish links you want visitors and the chatbot to use.</p></div><div class="field-grid"><label>Email<input type="email" data-contact-field="email" /></label><label>LinkedIn<input type="url" data-contact-field="linkedin" /></label><label>GitHub<input type="url" data-contact-field="github" /></label></div></section>

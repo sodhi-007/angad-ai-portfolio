@@ -96,7 +96,7 @@ html[data-layout="standard"] .section + .section { margin-top: 0; }
   align-items: start;
   margin: 0; padding: 0; border: 0;
   background: transparent; color: var(--text); font: inherit;
-  pointer-events: none;
+  text-decoration: none; text-align: center; pointer-events: none;
 }
 /* Each project joins a photo to a title on the same staggered lattice. */
 .project-pair:nth-child(1) { grid-area: 1 / 1 / span 2 / span 3; --photo-col: 2; --name-row: 2; }
@@ -134,18 +134,6 @@ html[data-layout="standard"] .section + .section { margin-top: 0; }
 .project-pair:hover .project-image { filter: brightness(1.1); }
 .project-pair:focus-visible { outline: none; }
 .project-pair:focus-visible .project-name { background: var(--text); color: var(--bg); text-decoration: underline; }
-.project-detail {
-  position: fixed; inset: 0; margin: auto;
-  width: min(28rem, calc(100vw - 2rem)); height: fit-content; max-height: 80svh;
-  overflow: auto; padding: 1.75rem; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--bg); color: var(--text); box-shadow: 0 12px 64px #0005;
-}
-.project-detail::backdrop { background: #0008; }
-.project-detail h3 { margin: 0 4rem .75rem 0; font: 600 1.55rem/1.2 var(--serif); }
-.project-detail p { margin: .8rem 0; line-height: 1.6; }
-.project-detail small { display: block; color: var(--muted); font-size: .875rem; }
-.project-close { float: right; padding: .25rem .5rem; border: 1px solid var(--line); border-radius: 4px; color: inherit; background: transparent; cursor: pointer; }
-.project-link { display: block; width: fit-content; margin-top: 1rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 960px) { .project-grid { left: -3rem; position: relative; } }
 @media (max-width: 700px) {
   .project-grid { width: min(100%, 26rem); }
@@ -234,3 +222,31 @@ footer span:last-child { display: none; }
   .chat-launcher { right: 14px; bottom: 14px; min-height: 48px; padding: 0 15px; font-size: 10px; }.chat-launcher span { margin-right:6px;font-size:14px }
   .chat-panel { right: 12px; bottom: 76px; width: calc(100vw - 24px); height: min(590px, calc(100svh - 94px)); }
 }
+
+.project-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.projects-copy { margin-bottom: 2.25rem; }
+.film-grid { container-type: inline-size; display: grid; grid-template-columns: repeat(var(--tracks, 10), minmax(0, 1fr)); max-width: 46rem; margin: 2rem auto 0; }
+.film-tile {
+  height: calc(171cqw / var(--tracks)); min-width: 0; display: grid; place-items: center;
+  position: relative; background: transparent;
+}
+.film-tile img, .camera-placeholder::before {
+  width: 96%; height: 127%; position: absolute; object-fit: cover;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.film-tile:hover img, .film-tile:focus-visible img { filter: brightness(1.15); }
+.film-tile:focus-visible { outline: 2px solid var(--accent); z-index: 1; }
+.camera-placeholder::before { content: ""; background: var(--surface-strong); }
+.camera-placeholder i { position: relative; width: 42%; aspect-ratio: 1.5; border: 2px solid var(--text); border-radius: .3rem; }
+.camera-placeholder i::before { content: ""; position: absolute; width: 33%; aspect-ratio: 1; left: 32%; top: 19%; border: 2px solid var(--text); border-radius: 50%; }
+.camera-placeholder i::after { content: ""; position: absolute; left: 12%; bottom: 100%; width: 29%; height: 14%; background: var(--text); }
+.film-pages { display: flex; gap: 1rem; justify-content: center; align-items: center; margin-top: 2.5rem; }
+.film-pages[hidden] { display: none; }
+.film-pages button, .film-dialog button { color: var(--text); background: var(--bg); border: 1px solid var(--line); padding: .5rem .9rem; border-radius: .3rem; cursor: pointer; }
+.film-pages button:disabled { opacity: .45; }
+.film-dialog { max-width: 94vw; max-height: 94svh; margin: auto; padding: .8rem; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.film-dialog::backdrop { background: #000d; }
+.film-dialog button { display: block; margin: 0 0 .5rem auto; }
+.film-dialog figure { margin: 0; }
+.film-dialog img { display: block; width: auto; height: auto; max-height: 74svh; max-width: 100%; margin: auto; }
+.film-dialog figcaption { margin: .6rem 0 0; font-size: .9rem; }

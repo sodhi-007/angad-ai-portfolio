@@ -90,6 +90,48 @@ test("retrieval chunks exclude disabled and private entries", () => {
   assert.match(chunks[0].text, /can be retrieved/);
 });
 
+test("updates legacy project links on an already installed site and respects later edits", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "portfolio-links-"));
+  const store = await KnowledgeStore.open({ path: join(directory, "links.sqlite") });
+  try {
+    const repo = "https://github.com/sodhi-007/relayquote-sms-agent";
+    const live = "https://api-production-7a272805.up.railway.app/docs";
+    const seed = { projects: [{ id: "relayquote", name: "RelayQuote", url: live, repositoryUrl: repo }] };
+    await store.setSetting("projects.posture-buddy-relayquote", true);
+    await store.setSetting("portfolio", { projects: [{ name: "Custom title", url: repo }] });
+    const updated = await store.loadPortfolio(seed);
+    assert.deepEqual(updated.projects, [{ name: "Custom title", url: live, repositoryUrl: repo }]);
+    updated.projects[0].url = "";
+    updated.projects[0].repositoryUrl = "";
+    await store.setSetting("portfolio", updated);
+    assert.deepEqual(await store.loadPortfolio(seed), updated);
+  } finally {
+    store.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("seeds film photos once without restoring removed photos or replacing an edited bio", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "portfolio-film-"));
+  const store = await KnowledgeStore.open({ path: join(directory, "film.sqlite") });
+  try {
+    const original = { projects: [], site: { sectionOrder: ["about", "projects", "contact"] }, identity: { summary: "My own bio" } };
+    const album = { camera: null, photos: [{ src: "/media/film-01", alt: "The lake" }] };
+    await store.setSetting("portfolio", original);
+    const seed = { ...original, photography: album, identity: { summary: "New default" } };
+    const installed = await store.loadPortfolio(seed);
+    assert.deepEqual(installed.photography, album);
+    assert.deepEqual(installed.site.sectionOrder, ["about", "projects", "photography", "contact"]);
+    assert.equal(installed.identity.summary, "My own bio");
+    installed.photography.photos = [];
+    await store.setSetting("portfolio", installed);
+    assert.deepEqual(await store.loadPortfolio(seed), installed);
+  } finally {
+    store.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 test("installs the new portfolio projects once while preserving owner edits and removals", async () => {
   const directory = await mkdtemp(join(tmpdir(), "portfolio-projects-"));
   const store = await KnowledgeStore.open({ path: join(directory, "projects.sqlite") });

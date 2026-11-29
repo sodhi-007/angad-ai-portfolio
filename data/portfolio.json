@@ -64,6 +64,20 @@
   ],
   "projects": [
     {
+      "id": "posture-buddy",
+      "name": "Posture Buddy",
+      "description": "Teabing, a little rigatoni character, reminds you to take a break and guides you through a ten-second stretch. The timer and character live in a single HTML file.",
+      "stack": ["JavaScript", "SVG", "CSS", "localStorage"],
+      "url": "https://github.com/sodhi-007/posture-buddy"
+    },
+    {
+      "id": "relayquote",
+      "name": "RelayQuote",
+      "description": "An SMS agent collects six fields for an Ontario auto insurance pre-quote. It remembers the conversation between texts and hands advice requests to a licensed broker.",
+      "stack": ["Python", "FastAPI", "PostgreSQL", "Twilio"],
+      "url": "https://github.com/sodhi-007/relayquote-sms-agent"
+    },
+    {
       "name": "University Information Hub",
       "dates": "July 2022 – September 2022",
       "description": "Developed and deployed a Django information system that helps university students stay current with activities.",

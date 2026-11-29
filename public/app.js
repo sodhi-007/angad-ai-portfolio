@@ -44,6 +44,8 @@ const french = {
   ibmDescription: "Création d’une plateforme de commerce électronique composée de cinq services avec Java, Spring Boot, Docker et Jenkins.",
   projectsLabel: "Projets",
   projectWebsite: "Ouvrir le site",
+  projectRepository: "Voir sur GitHub",
+  projectClose: "Fermer",
   projectsTitle: "Projets sélectionnés de mon CV coop.",
   projectsDescription: "Projets universitaires en chaîne de blocs, ingénierie dorsale et logiciels quantitatifs. D’autres travaux sont disponibles sur <a href=\"https://github.com/sodhi-007\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>.",
   skillsLabel: "Compétences",
@@ -86,6 +88,8 @@ const frenchContent = new Map([
   ["Angad built a five-service e-commerce platform in Java, Spring Boot, and Spring MVC.", "Angad a créé une plateforme de commerce électronique de cinq services avec Java, Spring Boot et Spring MVC."],
   ["He containerized services with Docker and automated CI/CD through Jenkins and Maven.", "Il a conteneurisé les services avec Docker et automatisé l’intégration et la livraison continues avec Jenkins et Maven."],
   ["He connected REST services with Spring Cloud, MySQL, MongoDB, and Spring Security.", "Il a relié les services REST avec Spring Cloud, MySQL, MongoDB et Spring Security."],
+  ["Teabing, a little rigatoni character, reminds you to take a break and guides you through a ten-second stretch. The timer and character live in a single HTML file.", "Teabing, un petit personnage en forme de rigatoni, vous rappelle de faire une pause et vous guide pendant un étirement de dix secondes. La minuterie et le personnage tiennent dans un seul fichier HTML."],
+  ["An SMS agent collects six fields for an Ontario auto insurance pre-quote. It remembers the conversation between texts and hands advice requests to a licensed broker.", "Un agent SMS recueille six renseignements pour préparer une soumission d’assurance automobile en Ontario. Il conserve le fil des échanges et transmet les demandes de conseils à un courtier agréé."],
   ["University Information Hub", "Portail d’information universitaire"],
   ["Developed and deployed a Django information system that helps university students stay current with activities.", "Conception et déploiement d’un système d’information Django qui tient les étudiants au courant des activités universitaires."],
   ["Quantitative Portfolio Manager", "Gestionnaire quantitatif de portefeuille"],
@@ -242,29 +246,11 @@ function makeElement(tag, className, text) {
   return element;
 }
 
-// Picks the card graphic from the project's main technology so it always matches the project.
-function projectVisual(item) {
-  const tech = String(item.stack?.[0] || "").toLowerCase();
-  const visual = makeElement("div", "project-visual");
-  visual.setAttribute("aria-hidden", "true");
-  if (tech === "django") {
-    visual.classList.add("visual-hub");
-    visual.append(makeElement("b", "", "django"), makeElement("i"));
-  } else if (["python", "jupyter", "data analysis"].includes(tech)) {
-    visual.classList.add("visual-chart");
-    for (let count = 0; count < 5; count += 1) visual.append(makeElement("i"));
-  } else if (["solidity", "blockchain", "smart contracts"].includes(tech)) {
-    visual.classList.add("visual-crowd");
-    visual.append(makeElement("b", "", "◎"), makeElement("span", "", "ETH"));
-  } else if (["rag", "llm", "ai"].includes(tech)) {
-    visual.classList.add("visual-hub");
-    visual.append(makeElement("b", "", "Angad AI"), makeElement("i"));
-  } else {
-    visual.classList.add("visual-chain");
-    for (let count = 0; count < 3; count += 1) visual.append(makeElement("i"));
-  }
-  return visual;
-}
+const projectCovers = new Map([
+  ["posture-buddy", "posture"], ["relayquote", "relay"],
+  ["University Information Hub", "university"], ["Quantitative Portfolio Manager", "finance"],
+  ["Blockchain Crowdfunding", "blockchain"], ["Angad AI Portfolio", "portfolio"]
+]);
 
 function projectLink(value) {
   if (typeof value !== "string" || !value.trim()) return null;
@@ -272,12 +258,56 @@ function projectLink(value) {
   try { url = new URL(value, document.baseURI); } catch { return null; }
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
 
-  const label = "Open website";
-  const link = makeElement("a", "project-link", currentLanguage === "fr" ? french.projectWebsite : label);
+  const isRepository = url.hostname === "github.com";
+  const key = isRepository ? "projectRepository" : "projectWebsite";
+  const label = isRepository ? "View on GitHub" : "Open website";
+  const link = makeElement("a", "project-link", currentLanguage === "fr" ? french[key] : label);
   link.href = url.href;
-  link.dataset.i18n = "projectWebsite";
+  link.dataset.i18n = key;
   textOriginals.set(link, label);
   return link;
+}
+
+function renderProjects(projects) {
+  const grid = document.querySelector(".project-grid");
+  grid.replaceChildren();
+  let cluster;
+  projects.forEach((item, index) => {
+    if (index % 6 === 0) {
+      cluster = makeElement("div", "project-cluster");
+      grid.append(cluster);
+    }
+    const id = `project-details-${index}`;
+    const cover = projectCovers.get(item.id || item.name) || "portfolio";
+    const trigger = makeElement("button", "project-pair");
+    trigger.type = "button";
+    trigger.setAttribute("popovertarget", id);
+    trigger.setAttribute("aria-haspopup", "dialog");
+    const image = makeElement("span", "project-image");
+    image.dataset.cover = cover;
+    image.setAttribute("aria-hidden", "true");
+    trigger.append(image, setBilingual(makeElement("span", "project-name"), item.name));
+    cluster.append(trigger);
+
+    const detail = makeElement("article", "project-detail");
+    detail.id = id;
+    detail.setAttribute("popover", "auto");
+    detail.setAttribute("role", "dialog");
+    detail.setAttribute("aria-labelledby", `${id}-title`);
+    const close = setBilingual(makeElement("button", "project-close"), "Close", french.projectClose);
+    close.type = "button";
+    close.setAttribute("popovertarget", id);
+    close.setAttribute("popovertargetaction", "hide");
+    const title = setBilingual(makeElement("h3"), item.name);
+    title.id = `${id}-title`;
+    detail.append(close, title);
+    if (item.dates) detail.append(setBilingual(makeElement("small"), item.dates));
+    detail.append(setBilingual(makeElement("p"), item.description || ""));
+    if (item.stack?.length) detail.append(setBilingual(makeElement("small"), item.stack.join(" · "), item.stack.map(toFrench).join(" · ")));
+    const link = projectLink(item.url);
+    if (link) detail.append(link);
+    grid.append(detail);
+  });
 }
 
 function renderPortfolio(data) {
@@ -308,24 +338,7 @@ function renderPortfolio(data) {
     body.append(list); article.append(side, body); experienceList.append(article);
   });
 
-  const projectGrid = document.querySelector(".project-grid");
-  projectGrid.replaceChildren();
-  (data.projects || []).forEach((item, index) => {
-    const article = makeElement("article", "project-card reveal visible");
-    const content = makeElement("div", "project-content");
-    const number = String(index + 1).padStart(2, "0");
-    const tech = item.stack?.[0] || "Project";
-    const stack = item.stack || [];
-    content.append(
-      setBilingual(makeElement("span"), `${number} · ${tech}`, `${number} · ${toFrench(tech)}`),
-      setBilingual(makeElement("h3"), item.name || ""),
-      setBilingual(makeElement("p"), item.description || ""),
-      setBilingual(makeElement("small"), stack.join(" · "), stack.map(toFrench).join(" · "))
-    );
-    const link = projectLink(item.url);
-    if (link) content.append(link);
-    article.append(projectVisual(item), content); projectGrid.append(article);
-  });
+  renderProjects(data.projects || []);
 
   const skillLines = document.querySelector(".skill-lines");
   skillLines.replaceChildren();

@@ -16,8 +16,8 @@
     <meta property="og:image:alt" content="Portrait of Angad Singh Sodhi" />
     <meta name="twitter:card" content="summary" />
     <title>Angad Singh Sodhi · Applied AI Engineer</title>
-    <link rel="stylesheet" href="/styles.css?v=12" />
-    <script src="/app.js?v=12" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=13" />
+    <script src="/app.js?v=13" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -84,20 +84,57 @@
       </section>
 
       <section class="section" id="projects" aria-labelledby="projects-title">
-        <p class="section-label reveal" id="projects-title" data-i18n="projectsLabel">Projects</p>
+        <h2 class="section-label" id="projects-title" data-i18n="projectsLabel">Projects</h2>
         <div class="project-grid">
-          <article class="project-card reveal"><div class="project-visual visual-hub" aria-hidden="true"><b>django</b><i></i></div><div class="project-content"><span>01 · Django</span><h3>University Information Hub</h3><p>A deployed information system that keeps students current with university activities.</p><small>Backend · Database · Deployment</small></div></article>
-          <article class="project-card reveal"><div class="project-visual visual-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="project-content"><span>02 · Python</span><h3>Quantitative Portfolio Manager</h3><p>A Jupyter-based portfolio manager using a high quantitative momentum strategy.</p><small>Financial modelling · Data analysis</small></div></article>
-          <article class="project-card reveal"><div class="project-visual visual-crowd" aria-hidden="true"><b>◎</b><span>ETH</span></div><div class="project-content"><span>03 · Solidity</span><h3>Blockchain Crowdfunding</h3><p>A decentralized crowdfunding platform with deployed Solidity smart contracts.</p><small>DApps · Blockchain · Smart contracts</small></div></article>
-          <article class="project-card reveal">
-            <div class="project-visual visual-hub" aria-hidden="true"><b>Angad AI</b><i></i></div>
-            <div class="project-content">
-              <span>04 · RAG</span>
-              <h3>Angad AI Portfolio</h3>
-              <p>I built this portfolio with a chatbot that answers questions about my work using curated sources, and an owner portal for updating the site and its knowledge library.</p>
-              <small>RAG · Node.js · SQLite</small>
-              <a class="project-link" href="./#about" data-i18n="projectWebsite">Open website</a>
-            </div>
+          <div class="project-cluster">
+            <button class="project-pair" type="button" popovertarget="project-details-0" aria-haspopup="dialog"><span class="project-image" data-cover="posture" aria-hidden="true"></span><span class="project-name">Posture Buddy</span></button>
+            <button class="project-pair" type="button" popovertarget="project-details-1" aria-haspopup="dialog"><span class="project-image" data-cover="relay" aria-hidden="true"></span><span class="project-name">RelayQuote</span></button>
+            <button class="project-pair" type="button" popovertarget="project-details-2" aria-haspopup="dialog"><span class="project-image" data-cover="university" aria-hidden="true"></span><span class="project-name">University Information Hub</span></button>
+            <button class="project-pair" type="button" popovertarget="project-details-3" aria-haspopup="dialog"><span class="project-image" data-cover="finance" aria-hidden="true"></span><span class="project-name">Quantitative Portfolio Manager</span></button>
+            <button class="project-pair" type="button" popovertarget="project-details-4" aria-haspopup="dialog"><span class="project-image" data-cover="blockchain" aria-hidden="true"></span><span class="project-name">Blockchain Crowdfunding</span></button>
+            <button class="project-pair" type="button" popovertarget="project-details-5" aria-haspopup="dialog"><span class="project-image" data-cover="portfolio" aria-hidden="true"></span><span class="project-name">Angad AI Portfolio</span></button>
+          </div>
+          <article class="project-detail" id="project-details-0" popover="auto" role="dialog" aria-labelledby="project-details-0-title">
+            <button class="project-close" type="button" popovertarget="project-details-0" popovertargetaction="hide" data-i18n="projectClose">Close</button>
+            <h3 id="project-details-0-title">Posture Buddy</h3>
+            <p>Teabing, a little rigatoni character, reminds you to take a break and guides you through a ten-second stretch. The timer and character live in a single HTML file.</p>
+            <small>JavaScript · SVG · CSS · localStorage</small>
+            <a class="project-link" href="https://github.com/sodhi-007/posture-buddy" data-i18n="projectRepository">View on GitHub</a>
+          </article>
+          <article class="project-detail" id="project-details-1" popover="auto" role="dialog" aria-labelledby="project-details-1-title">
+            <button class="project-close" type="button" popovertarget="project-details-1" popovertargetaction="hide" data-i18n="projectClose">Close</button>
+            <h3 id="project-details-1-title">RelayQuote</h3>
+            <p>An SMS agent collects six fields for an Ontario auto insurance pre-quote. It remembers the conversation between texts and hands advice requests to a licensed broker.</p>
+            <small>Python · FastAPI · PostgreSQL · Twilio</small>
+            <a class="project-link" href="https://github.com/sodhi-007/relayquote-sms-agent" data-i18n="projectRepository">View on GitHub</a>
+          </article>
+          <article class="project-detail" id="project-details-2" popover="auto" role="dialog" aria-labelledby="project-details-2-title">
+            <button class="project-close" type="button" popovertarget="project-details-2" popovertargetaction="hide" data-i18n="projectClose">Close</button>
+            <h3 id="project-details-2-title">University Information Hub</h3>
+            <small>July 2022 – September 2022</small>
+            <p>Developed and deployed a Django information system that helps university students stay current with activities.</p>
+            <small>Django · Backend engineering · Database management · Deployment</small>
+          </article>
+          <article class="project-detail" id="project-details-3" popover="auto" role="dialog" aria-labelledby="project-details-3-title">
+            <button class="project-close" type="button" popovertarget="project-details-3" popovertargetaction="hide" data-i18n="projectClose">Close</button>
+            <h3 id="project-details-3-title">Quantitative Portfolio Manager</h3>
+            <small>November 2022 – February 2023</small>
+            <p>Designed a Python portfolio manager based on a high quantitative momentum investing strategy.</p>
+            <small>Python · Jupyter · Financial modelling · Data analysis</small>
+          </article>
+          <article class="project-detail" id="project-details-4" popover="auto" role="dialog" aria-labelledby="project-details-4-title">
+            <button class="project-close" type="button" popovertarget="project-details-4" popovertargetaction="hide" data-i18n="projectClose">Close</button>
+            <h3 id="project-details-4-title">Blockchain Crowdfunding</h3>
+            <small>March 2022 – May 2023</small>
+            <p>Built a decentralized crowdfunding platform and deployed Solidity-based smart contracts.</p>
+            <small>Solidity · Smart contracts · Blockchain · DApps</small>
+          </article>
+          <article class="project-detail" id="project-details-5" popover="auto" role="dialog" aria-labelledby="project-details-5-title">
+            <button class="project-close" type="button" popovertarget="project-details-5" popovertargetaction="hide" data-i18n="projectClose">Close</button>
+            <h3 id="project-details-5-title">Angad AI Portfolio</h3>
+            <p>I built this portfolio with a chatbot that answers questions about my work using curated sources, and an owner portal for updating the site and its knowledge library.</p>
+            <small>RAG · Node.js · SQLite</small>
+            <a class="project-link" href="./#about" data-i18n="projectWebsite">Open website</a>
           </article>
         </div>
       </section>

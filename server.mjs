@@ -53,12 +53,7 @@ function normalizePortfolio(value) {
 
 async function loadPortfolio() {
   const fromFile = JSON.parse(await readFile(dataFile, "utf8"));
-  if (!durableStorage) return normalizePortfolio(fromFile);
-  const stored = await knowledgeStore.getSetting("portfolio");
-  if (stored) return normalizePortfolio(stored);
-  const initial = normalizePortfolio(fromFile);
-  await knowledgeStore.setSetting("portfolio", initial);
-  return initial;
+  return normalizePortfolio(durableStorage ? await knowledgeStore.loadPortfolio(fromFile) : fromFile);
 }
 
 let portfolio = await loadPortfolio();

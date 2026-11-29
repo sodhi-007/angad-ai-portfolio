@@ -90,6 +90,26 @@ test("retrieval chunks exclude disabled and private entries", () => {
   assert.match(chunks[0].text, /can be retrieved/);
 });
 
+test("installs the new portfolio projects once while preserving owner edits and removals", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "portfolio-projects-"));
+  const store = await KnowledgeStore.open({ path: join(directory, "projects.sqlite") });
+  try {
+    const posture = { id: "posture-buddy", name: "Posture Buddy", url: "https://github.com/sodhi-007/posture-buddy" };
+    const relay = { id: "relayquote", name: "RelayQuote", url: "https://github.com/sodhi-007/relayquote-sms-agent" };
+    const seed = { projects: [posture, relay, { name: "Seed project" }] };
+    const owner = { identity: { name: "Owner" }, projects: [{ name: "My SMS agent", url: relay.url }] };
+    await store.setSetting("portfolio", owner);
+    const upgraded = await store.loadPortfolio(seed);
+    assert.deepEqual(upgraded, { ...owner, projects: [posture, ...owner.projects] });
+    assert.deepEqual(await store.getSetting("portfolio"), upgraded);
+    await store.setSetting("portfolio", owner);
+    assert.deepEqual(await store.loadPortfolio(seed), owner);
+  } finally {
+    store.close();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 test("migrates an existing knowledge database to document support", async () => {
   const directory = await mkdtemp(join(tmpdir(), "portfolio-knowledge-migration-"));
   const path = join(directory, "knowledge.sqlite");

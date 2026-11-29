@@ -64,7 +64,7 @@
     }
   ],
   "photography": {
-    "camera": null,
+    "camera": "/media/film-00",
     "photos": [
       {
         "src": "/media/film-01",

@@ -132,6 +132,29 @@ test("seeds film photos once without restoring removed photos or replacing an ed
   }
 });
 
+test("installs the Rolleiflex once and preserves the owner's gallery and camera choices", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "portfolio-camera-"));
+  try {
+    const seed = { projects: [], photography: { camera: "/media/film-00", photos: [] } };
+    for (const existingCamera of [null, "/media/film-08"]) {
+      const store = await KnowledgeStore.open({ path: join(directory, existingCamera ? "custom.sqlite" : "empty.sqlite") });
+      try {
+        const photos = [{ src: "/media/film-03", alt: "My own caption" }];
+        await store.setSetting("portfolio", { projects: [], photography: { camera: existingCamera, photos } });
+        const updated = await store.loadPortfolio(seed);
+        assert.deepEqual(updated.photography, { camera: existingCamera || seed.photography.camera, photos });
+        updated.photography.camera = null;
+        await store.setSetting("portfolio", updated);
+        assert.deepEqual(await store.loadPortfolio(seed), updated);
+      } finally {
+        store.close();
+      }
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 test("installs the new portfolio projects once while preserving owner edits and removals", async () => {
   const directory = await mkdtemp(join(tmpdir(), "portfolio-projects-"));
   const store = await KnowledgeStore.open({ path: join(directory, "projects.sqlite") });

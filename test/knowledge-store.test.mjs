@@ -121,7 +121,7 @@ test("seeds film photos once without restoring removed photos or replacing an ed
     const seed = { ...original, photography: album, identity: { summary: "New default" } };
     const installed = await store.loadPortfolio(seed);
     assert.deepEqual(installed.photography, album);
-    assert.deepEqual(installed.site.sectionOrder, ["about", "projects", "contact", "photography"]);
+    assert.deepEqual(installed.site.sectionOrder, ["about", "projects", "photography", "contact"]);
     assert.equal(installed.identity.summary, "My own bio");
     installed.photography.photos = [];
     await store.setSetting("portfolio", installed);
@@ -140,11 +140,12 @@ test("installs the Rolleiflex once and preserves the owner's gallery and camera 
       const store = await KnowledgeStore.open({ path: join(directory, existingCamera ? "custom.sqlite" : "empty.sqlite") });
       try {
         const photos = [{ src: "/media/film-03", alt: "My own caption" }];
-        const site = { sectionOrder: ["about", "photography", "contact", "projects"] };
+        const site = { sectionOrder: ["about", "projects", "contact", "photography"] };
         await store.setSetting("portfolio", { projects: [], site, photography: { camera: existingCamera, photos } });
+        await store.setSetting("photography.hobbies-order", true);
         const updated = await store.loadPortfolio(seed);
         assert.deepEqual(updated.photography, { camera: existingCamera || seed.photography.camera, photos });
-        assert.deepEqual(updated.site.sectionOrder, ["about", "contact", "projects", "photography"]);
+        assert.deepEqual(updated.site.sectionOrder, ["about", "projects", "photography", "contact"]);
         updated.photography.camera = null;
         updated.site.sectionOrder = site.sectionOrder;
         await store.setSetting("portfolio", updated);

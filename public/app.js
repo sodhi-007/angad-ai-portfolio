@@ -28,7 +28,7 @@ const french = {
   navEducation: "Formation",
   navContact: "Contact",
   aboutLabel: "À propos",
-  aboutTitle: "Bonjour, je m’appelle Angad Singh Sodhi.",
+  aboutTitle: "Bonjour, moi c’est Angad.",
   aboutP1: "Je suis ingénieur en IA appliquée à Montréal. Chez CIMA+, j’ai créé un assistant bilingue qui a aidé plus de 700 collègues à trouver des réponses dans des documents d’ingénierie. Ce que je préfère, c’est remonter d’une réponse à ses sources pour comprendre ce qui a échappé au système.",
   aboutP2: "Je termine une maîtrise en génie logiciel à l’Université Concordia et je recherche un poste à temps plein en IA/ML après l’obtention de mon diplôme en décembre 2026.",
   experienceLabel: "Expérience",
@@ -47,8 +47,7 @@ const french = {
   ibmDescription: "Création d’une plateforme de commerce électronique composée de cinq services avec Java, Spring Boot, Docker et Jenkins.",
   projectsLead: "Voici quelques projets sur lesquels j’ai travaillé. Vous en trouverez d’autres sur mon",
   aboutFilm: "En dehors du travail, je fais de la photo argentique. Mon regard s’arrête souvent sur une silhouette urbaine, un bout de sentier ou la lumière à travers les arbres. Voici quelques-unes de mes photos préférées.",
-  hobbiesLabel: "Loisirs",
-  hobbiesTitle: "Ce que je fais de mon temps libre",
+  freeTimeTitle: "Ce que je fais de mon temps libre",
   filmIntro: "J’aime qu’une photo puisse me rappeler des détails que je croyais avoir oubliés. Parfois, c’est la lumière à travers les arbres ou l’allure des toits de la ville ce jour-là. J’ai pris ces photos avec mon Rolleiflex argentique de 65 ans. Ce sont quelques moments que j’avais envie de garder en mémoire et de partager.",
   filmPagesLabel: "Pages de la galerie",
   filmViewerLabel: "Visionneuse de photos",
@@ -68,8 +67,7 @@ const french = {
   certified: "Certifications",
   certifications: "Certified Ethical Hacker · Fondamentaux Azure",
   contactLabel: "Contact",
-  contactTitle: "Construisons quelque chose d’utile.",
-  contactDescription: "Postes en IA/ML, systèmes RAG, agents appliqués ou simplement une bonne conversation d’ingénierie.",
+  contactDescription: "J’aimerais beaucoup savoir sur quoi vous travaillez. Si vous avez un projet d’IA en tête, envie de collaborer ou simplement de dire bonjour, écrivez-moi.",
   chatLauncher: "Discuter avec Angad AI",
   chatWelcome: "Posez-moi des questions sur le travail RAG en production d’Angad, ses systèmes agentiques, sa pile IA, ses projets ou son expérience.",
   chatSuggestion1: "Qu’a construit Angad chez CIMA+?",
@@ -352,9 +350,12 @@ function renderPortfolio(data) {
   if (socialLinks[0]) socialLinks[0].href = contact.linkedin || "#";
   if (socialLinks[1]) socialLinks[1].href = contact.github || "#";
 
-  const sectionIds = ["about", "experience", "projects", "skills", "education", "contact", "photography"];
+  const sectionIds = ["about", "experience", "projects", "skills", "education", "photography", "contact"];
   const order = [...(site.sectionOrder || sectionIds)];
-  if (!order.includes("photography")) order.push("photography");
+  if (!order.includes("photography")) {
+    const contactPosition = order.indexOf("contact");
+    order.splice(contactPosition === -1 ? order.length : contactPosition, 0, "photography");
+  }
   const hidden = new Set(site.hiddenSections || []);
   if (!data.photography?.photos?.length && !data.photography?.camera) hidden.add("photography");
   if (!data.projects?.length) hidden.add("projects");

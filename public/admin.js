@@ -428,7 +428,7 @@ function renderSectionOrder() {
   const hidden = new Set(portfolio.site.hiddenSections || []);
   portfolio.site.sectionOrder.forEach((section, index) => {
     const row = document.createElement("div"); row.className = "section-row";
-    const name = document.createElement("strong"); name.textContent = section === "photography" ? "Hobbies" : section;
+    const name = document.createElement("strong"); name.textContent = section === "photography" ? "What I do in my free time" : section;
     const visibility = document.createElement("label"); const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = !hidden.has(section);
     checkbox.addEventListener("change", () => { checkbox.checked ? hidden.delete(section) : hidden.add(section); portfolio.site.hiddenSections = [...hidden]; setDirty(); });
     visibility.append(checkbox, document.createTextNode("Visible"));
@@ -450,8 +450,12 @@ function mount(data) {
   portfolio = data.portfolio;
   portfolio.photography ||= { camera: null, photos: [] };
   knowledge = data.knowledge || [];
-  portfolio.site ||= { profileImage: "/profile.jpg", accent: "#9fdc72", layout: "compact", sectionOrder: ["about", "experience", "projects", "skills", "education", "contact"], hiddenSections: [] };
-  if (!portfolio.site.sectionOrder.includes("photography")) portfolio.site.sectionOrder.push("photography");
+  portfolio.site ||= { profileImage: "/profile.jpg", accent: "#9fdc72", layout: "compact", sectionOrder: ["about", "experience", "projects", "skills", "education", "photography", "contact"], hiddenSections: [] };
+  const order = portfolio.site.sectionOrder;
+  if (!order.includes("photography")) {
+    const contactPosition = order.indexOf("contact");
+    order.splice(contactPosition === -1 ? order.length : contactPosition, 0, "photography");
+  }
   skillsDraft = Object.entries(portfolio.skills || {}).map(([name, values]) => ({ name, values: [...values] }));
   document.querySelector("[data-rag-mode]").textContent = data.rag.mode === "embeddings" ? `Embeddings · ${data.rag.model}` : "Local ranked retrieval";
   document.querySelector("[data-rag-chunks]").textContent = data.rag.chunks;

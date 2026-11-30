@@ -32,19 +32,22 @@ const french = {
   aboutP1: "Je suis ingénieur en IA appliquée à Montréal. Chez CIMA+, j’ai créé un assistant bilingue qui a aidé plus de 700 collègues à trouver des réponses dans des documents d’ingénierie. Ce que je préfère, c’est remonter d’une réponse à ses sources pour comprendre ce qui a échappé au système.",
   aboutP2: "Je termine une maîtrise en génie logiciel à l’Université Concordia et je recherche un poste à temps plein en IA/ML après l’obtention de mon diplôme en décembre 2026.",
   experienceLabel: "Expérience",
-  experienceTitle: "L’IA en production, conçue de bout en bout.",
+  experienceTitle: "Je développe des systèmes d’IA pour la production.",
   experienceDescription: "Je conçois des pipelines de recherche, des flux agentiques, des systèmes d’évaluation et une infrastructure infonuagique qui transforment les prototypes LLM en produits fiables.",
   cimaRole: "Stagiaire en intelligence artificielle",
-  cimaDescription: "Livraison d’un agent RAG bilingue pour plus de 700 employés, réduisant de 60 % le temps de recherche manuelle de documents.",
+  cimaDates: "Janvier 2026 – mai 2026",
+  cimaDescription: "J’ai créé un agent RAG bilingue pour plus de 700 employés, ce qui a réduit de 60 % le temps de recherche manuelle de documents.",
   cimaDetail1: "Plus de 10 000 pages · MinerU · embeddings OpenAI · ChromaDB",
   cimaDetail2: "Routeur FastAPI · DistilBERT · ClearML · Datadog",
   jioRole: "Gestionnaire adjoint, cybersécurité",
-  jioDescription: "Direction de la gestion des vulnérabilités sur plus de 40 000 serveurs et d’évaluations trimestrielles sur plus de 100 000 appareils.",
+  jioDates: "Mars 2023 – décembre 2024",
+  jioDescription: "J’ai piloté la gestion des vulnérabilités sur plus de 40 000 serveurs et mené des évaluations trimestrielles sur plus de 100 000 appareils.",
   jioDetail1: "Plus de 10 000 vulnérabilités exploitables atténuées",
   jioDetail2: "Conformité d’évaluation supérieure à 99 % · plus de 30 politiques CIS",
   jioDetail3: "Réduction de 70 % de l’exposition aux vulnérabilités zero-day",
   ibmRole: "Stagiaire",
-  ibmDescription: "Création d’une plateforme de commerce électronique composée de cinq services avec Java, Spring Boot, Docker et Jenkins.",
+  ibmDates: "Juin 2022 – août 2022",
+  ibmDescription: "J’ai créé une plateforme de commerce électronique composée de cinq services avec Java, Spring Boot, Docker et Jenkins.",
   projectsLead: "Voici quelques projets sur lesquels j’ai travaillé. Vous en trouverez d’autres sur mon",
   aboutFilm: "En dehors du travail, je fais de la photo argentique. Mon regard s’arrête souvent sur une silhouette urbaine, un bout de sentier ou la lumière à travers les arbres. Voici quelques-unes de mes photos préférées.",
   freeTimeTitle: "Ce que je fais de mon temps libre",
@@ -77,6 +80,21 @@ const french = {
   chatSend: "Envoyer la question"
 };
 
+// First-person translations for the career facts displayed on the portfolio.
+const firstPersonExperience = new Map([
+  ["Angad shipped a bilingual English/French RAG agent for the internal sales network, used by 700+ employees and cutting manual document search time by 60%.", "J’ai créé et déployé un agent RAG bilingue (français et anglais) pour le réseau de vente interne. Plus de 700 employés l’ont utilisé, et le temps de recherche manuelle de documents a baissé de 60 %."],
+  ["He built ingestion and retrieval over 10,000+ pages using MinerU OCR, OpenAI embeddings, ChromaDB, and Azure Container Apps Jobs, with sub-3-second retrieval on 95% of queries.", "J’ai mis en place l’indexation et la recherche sur plus de 10 000 pages avec MinerU OCR, les embeddings OpenAI, ChromaDB et Azure Container Apps Jobs. La recherche prenait moins de trois secondes pour 95 % des requêtes."],
+  ["He fine-tuned a DistilBERT query router from Datadog logs, served it with FastAPI, and managed its MLOps lifecycle in ClearML.", "J’ai affiné un routeur de requêtes DistilBERT à partir des journaux Datadog. Je l’ai déployé avec FastAPI et j’ai géré son cycle de vie MLOps dans ClearML."],
+  ["He deployed Open WebUI with LiteLLM, Redis, and Azure Container Apps for 50+ concurrent users with zero downtime over four months.", "J’ai déployé Open WebUI avec LiteLLM, Redis et Azure Container Apps pour plus de 50 utilisateurs simultanés, sans interruption pendant quatre mois."],
+  ["He built an LLM-as-judge evaluation harness, prototyped AWS Strands agents, and created 10+ reusable Claude skills adopted team-wide.", "J’ai conçu un banc d’évaluation utilisant un LLM comme juge, prototypé des agents AWS Strands et créé plus de 10 compétences Claude réutilisables adoptées par toute l’équipe."],
+  ["Angad led vulnerability management for 40,000+ servers and mitigated 10,000+ exploitable vulnerabilities.", "J’ai piloté la gestion des vulnérabilités de plus de 40 000 serveurs et atténué plus de 10 000 vulnérabilités exploitables."],
+  ["He ran quarterly assessments across 100,000+ devices at 99%+ compliance.", "J’ai mené des évaluations trimestrielles sur plus de 100 000 appareils, avec un taux de conformité supérieur à 99 %."],
+  ["He authored 30+ CIS-based security policies and reduced zero-day threat exposure by 70% using virtual patching.", "J’ai rédigé plus de 30 politiques de sécurité fondées sur les référentiels CIS et réduit de 70 % l’exposition aux menaces zero-day grâce aux correctifs virtuels."],
+  ["Angad built a five-service e-commerce platform in Java, Spring Boot, and Spring MVC.", "J’ai créé une plateforme de commerce électronique composée de cinq services avec Java, Spring Boot et Spring MVC."],
+  ["He containerized services with Docker and automated CI/CD through Jenkins and Maven.", "J’ai conteneurisé les services avec Docker et automatisé l’intégration et la livraison continues avec Jenkins et Maven."],
+  ["He connected REST services with Spring Cloud, MySQL, MongoDB, and Spring Security.", "J’ai relié les services REST à l’aide de Spring Cloud, MySQL, MongoDB et Spring Security."]
+]);
+
 // French versions of the text that renderPortfolio() pulls from data/portfolio.json.
 // Keys must match the English text in the JSON exactly; anything missing falls back to English.
 const frenchContent = new Map([
@@ -84,17 +102,9 @@ const frenchContent = new Map([
   ["Artificial Intelligence Intern", "Stagiaire en intelligence artificielle"],
   ["Deputy Manager, Cybersecurity", "Gestionnaire adjoint, cybersécurité"],
   ["Intern", "Stagiaire"],
-  ["Angad shipped a bilingual English/French RAG agent for the internal sales network, used by 700+ employees and cutting manual document search time by 60%.", "Angad a livré un agent RAG bilingue anglais-français pour le réseau de vente interne, utilisé par plus de 700 employés, réduisant de 60 % le temps de recherche manuelle de documents."],
-  ["He built ingestion and retrieval over 10,000+ pages using MinerU OCR, OpenAI embeddings, ChromaDB, and Azure Container Apps Jobs, with sub-3-second retrieval on 95% of queries.", "Il a construit l’ingestion et la recherche sur plus de 10 000 pages avec MinerU OCR, les embeddings OpenAI, ChromaDB et Azure Container Apps Jobs, avec une recherche en moins de 3 secondes pour 95 % des requêtes."],
-  ["He fine-tuned a DistilBERT query router from Datadog logs, served it with FastAPI, and managed its MLOps lifecycle in ClearML.", "Il a affiné un routeur de requêtes DistilBERT à partir des journaux Datadog, l’a servi avec FastAPI et a géré son cycle de vie MLOps dans ClearML."],
-  ["He deployed Open WebUI with LiteLLM, Redis, and Azure Container Apps for 50+ concurrent users with zero downtime over four months.", "Il a déployé Open WebUI avec LiteLLM, Redis et Azure Container Apps pour plus de 50 utilisateurs simultanés, sans aucune interruption pendant quatre mois."],
-  ["He built an LLM-as-judge evaluation harness, prototyped AWS Strands agents, and created 10+ reusable Claude skills adopted team-wide.", "Il a conçu un banc d’évaluation LLM-as-judge, prototypé des agents AWS Strands et créé plus de 10 compétences Claude réutilisables adoptées par toute l’équipe."],
-  ["Angad led vulnerability management for 40,000+ servers and mitigated 10,000+ exploitable vulnerabilities.", "Angad a dirigé la gestion des vulnérabilités de plus de 40 000 serveurs et atténué plus de 10 000 vulnérabilités exploitables."],
-  ["He ran quarterly assessments across 100,000+ devices at 99%+ compliance.", "Il a mené des évaluations trimestrielles sur plus de 100 000 appareils avec une conformité supérieure à 99 %."],
-  ["He authored 30+ CIS-based security policies and reduced zero-day threat exposure by 70% using virtual patching.", "Il a rédigé plus de 30 politiques de sécurité fondées sur CIS et réduit de 70 % l’exposition aux menaces zero-day grâce aux correctifs virtuels."],
-  ["Angad built a five-service e-commerce platform in Java, Spring Boot, and Spring MVC.", "Angad a créé une plateforme de commerce électronique de cinq services avec Java, Spring Boot et Spring MVC."],
-  ["He containerized services with Docker and automated CI/CD through Jenkins and Maven.", "Il a conteneurisé les services avec Docker et automatisé l’intégration et la livraison continues avec Jenkins et Maven."],
-  ["He connected REST services with Spring Cloud, MySQL, MongoDB, and Spring Security.", "Il a relié les services REST avec Spring Cloud, MySQL, MongoDB et Spring Security."],
+  ["January 2026 – May 2026", french.cimaDates],
+  ["March 2023 – December 2024", french.jioDates],
+  ["June 2022 – August 2022", french.ibmDates],
   ["Teabing, a little rigatoni character, reminds you to take a break and guides you through a ten-second stretch. The timer and character live in a single HTML file.", "Teabing, un petit personnage en forme de rigatoni, vous rappelle de faire une pause et vous guide pendant un étirement de dix secondes. La minuterie et le personnage tiennent dans un seul fichier HTML."],
   ["An SMS agent collects six fields for an Ontario auto insurance pre-quote. It remembers the conversation between texts and hands advice requests to a licensed broker.", "Un agent SMS recueille six renseignements pour préparer une soumission d’assurance automobile en Ontario. Il conserve le fil des échanges et transmet les demandes de conseils à un courtier agréé."],
   ["University Information Hub", "Portail d’information universitaire"],
@@ -285,6 +295,14 @@ function renderProjects(projects) {
   });
 }
 
+function experienceHighlight(tag, highlight) {
+  const frenchText = firstPersonExperience.get(highlight);
+  const english = frenchText
+    ? highlight.replace(/^Angad shipped /, "I built and launched ").replace(/^(Angad|He) /, "I ")
+    : highlight;
+  return setBilingual(makeElement(tag), english, frenchText);
+}
+
 function renderPortfolio(data) {
   const site = data.site || {};
   const identity = data.identity || {};
@@ -304,12 +322,12 @@ function renderPortfolio(data) {
   (data.experience || []).forEach((item) => {
     const article = makeElement("article", "experience-card reveal visible");
     const side = makeElement("div", "experience-side");
-    side.append(setBilingual(makeElement("span"), item.dates || ""), makeElement("h3", "", item.organization || ""), setBilingual(makeElement("p"), item.role || ""));
+    side.append(setBilingual(makeElement("strong"), item.dates || ""), makeElement("h3", "", item.organization || ""), setBilingual(makeElement("p"), item.role || ""));
     const body = makeElement("div", "experience-body");
     const highlights = item.highlights || [];
-    if (highlights[0]) body.append(setBilingual(makeElement("p"), highlights[0]));
+    if (highlights[0]) body.append(experienceHighlight("p", highlights[0]));
     const list = makeElement("ul");
-    highlights.slice(1).forEach((highlight) => list.append(setBilingual(makeElement("li"), highlight)));
+    highlights.slice(1).forEach((highlight) => list.append(experienceHighlight("li", highlight)));
     body.append(list); article.append(side, body); experienceList.append(article);
   });
 

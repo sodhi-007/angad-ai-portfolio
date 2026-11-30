@@ -1,4 +1,4 @@
-import { filmGallery } from "./film-gallery.js";
+import { filmGallery } from "./film-gallery.js?v=2";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const menuButton = document.querySelector(".menu-button");
@@ -47,7 +47,11 @@ const french = {
   ibmDescription: "Création d’une plateforme de commerce électronique composée de cinq services avec Java, Spring Boot, Docker et Jenkins.",
   projectsLead: "Voici quelques projets sur lesquels j’ai travaillé. Vous en trouverez d’autres sur mon",
   aboutFilm: "En dehors du travail, je fais de la photo argentique. Mon regard s’arrête souvent sur une silhouette urbaine, un bout de sentier ou la lumière à travers les arbres. Voici quelques-unes de mes photos préférées.",
-  filmTitle: "Photographie argentique",
+  hobbiesLabel: "Loisirs",
+  hobbiesTitle: "Ce que je fais de mon temps libre",
+  filmIntro: "J’aime qu’une photo puisse me rappeler des détails que je croyais avoir oubliés. Parfois, c’est la lumière à travers les arbres ou l’allure des toits de la ville ce jour-là. J’ai pris ces photos avec mon Rolleiflex argentique de 65 ans. Ce sont quelques moments que j’avais envie de garder en mémoire et de partager.",
+  filmPagesLabel: "Pages de la galerie",
+  filmViewerLabel: "Visionneuse de photos",
   filmPrevious: "Précédent", filmNext: "Suivant", filmClose: "Fermer",
   projectsLabel: "Projets",
   projectsTitle: "Projets sélectionnés de mon CV coop.",
@@ -348,9 +352,9 @@ function renderPortfolio(data) {
   if (socialLinks[0]) socialLinks[0].href = contact.linkedin || "#";
   if (socialLinks[1]) socialLinks[1].href = contact.github || "#";
 
-  const sectionIds = ["about", "experience", "projects", "photography", "skills", "education", "contact"];
+  const sectionIds = ["about", "experience", "projects", "skills", "education", "contact", "photography"];
   const order = [...(site.sectionOrder || sectionIds)];
-  if (!order.includes("photography")) order.splice(order.indexOf("projects") + 1, 0, "photography");
+  if (!order.includes("photography")) order.push("photography");
   const hidden = new Set(site.hiddenSections || []);
   if (!data.photography?.photos?.length && !data.photography?.camera) hidden.add("photography");
   if (!data.projects?.length) hidden.add("projects");

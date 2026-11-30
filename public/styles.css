@@ -247,6 +247,4 @@ footer span:last-child { display: none; }
 .film-dialog { max-width: 94vw; max-height: 94svh; margin: auto; padding: .8rem; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
 .film-dialog::backdrop { background: #000d; }
 .film-dialog button { display: block; margin: 0 0 .5rem auto; }
-.film-dialog figure { margin: 0; }
 .film-dialog img { display: block; width: auto; height: auto; max-height: 74svh; max-width: 100%; margin: auto; }
-.film-dialog figcaption { margin: .6rem 0 0; font-size: .9rem; }

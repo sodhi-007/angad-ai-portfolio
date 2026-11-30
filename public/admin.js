@@ -354,7 +354,7 @@ function renderFilmEditor() {
   album.photos.forEach((photo, index) => {
     const row = document.createElement("div"); row.className = "film-editor-row";
     const thumb = document.createElement("img"); thumb.alt = ""; thumb.src = photo.src + "?thumb"; thumb.loading = "lazy";
-    row.append(thumb, field("Photo description", photo.alt, (value) => { photo.alt = value; }),
+    row.append(thumb, field("Image alt text", photo.alt, (value) => { photo.alt = value; }),
       removeButton(() => album.photos.splice(index, 1)));
     list.append(row);
   });
@@ -428,7 +428,7 @@ function renderSectionOrder() {
   const hidden = new Set(portfolio.site.hiddenSections || []);
   portfolio.site.sectionOrder.forEach((section, index) => {
     const row = document.createElement("div"); row.className = "section-row";
-    const name = document.createElement("strong"); name.textContent = section;
+    const name = document.createElement("strong"); name.textContent = section === "photography" ? "Hobbies" : section;
     const visibility = document.createElement("label"); const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = !hidden.has(section);
     checkbox.addEventListener("change", () => { checkbox.checked ? hidden.delete(section) : hidden.add(section); portfolio.site.hiddenSections = [...hidden]; setDirty(); });
     visibility.append(checkbox, document.createTextNode("Visible"));
@@ -451,7 +451,7 @@ function mount(data) {
   portfolio.photography ||= { camera: null, photos: [] };
   knowledge = data.knowledge || [];
   portfolio.site ||= { profileImage: "/profile.jpg", accent: "#9fdc72", layout: "compact", sectionOrder: ["about", "experience", "projects", "skills", "education", "contact"], hiddenSections: [] };
-  if (!portfolio.site.sectionOrder.includes("photography")) portfolio.site.sectionOrder.splice(portfolio.site.sectionOrder.indexOf("projects") + 1, 0, "photography");
+  if (!portfolio.site.sectionOrder.includes("photography")) portfolio.site.sectionOrder.push("photography");
   skillsDraft = Object.entries(portfolio.skills || {}).map(([name, values]) => ({ name, values: [...values] }));
   document.querySelector("[data-rag-mode]").textContent = data.rag.mode === "embeddings" ? `Embeddings · ${data.rag.model}` : "Local ranked retrieval";
   document.querySelector("[data-rag-chunks]").textContent = data.rag.chunks;

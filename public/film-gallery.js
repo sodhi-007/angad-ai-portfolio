@@ -73,7 +73,6 @@ export function filmGallery(section) {
     const full = dialog.querySelector("img");
     full.src = link.href;
     full.alt = label;
-    dialog.querySelector("figcaption").textContent = label;
     dialog.showModal();
   });
   section.querySelector("[data-film-close]").addEventListener("click", () => dialog.close());

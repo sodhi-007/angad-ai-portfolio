@@ -16,8 +16,8 @@
     <meta property="og:image:alt" content="Portrait of Angad Singh Sodhi" />
     <meta name="twitter:card" content="summary" />
     <title>Angad Singh Sodhi · Applied AI Engineer</title>
-    <link rel="stylesheet" href="/styles.css?v=15" />
-    <script type="module" src="/app.js?v=15"></script>
+    <link rel="stylesheet" href="/styles.css?v=16" />
+    <script type="module" src="/app.js?v=16"></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -38,9 +38,9 @@
         <a href="#about"><span>01</span><b data-i18n="navAbout">About</b></a>
         <a href="#experience"><span>02</span><b data-i18n="navExperience">Experience</b></a>
         <a href="#projects"><span>03</span><b data-i18n="navProjects">Projects</b></a>
-        <a href="#photography"><span>04</span><b data-i18n="filmTitle">Film photography</b></a>
-        <a href="#education"><span>05</span><b data-i18n="navEducation">Education</b></a>
-        <a href="#contact"><span>06</span><b data-i18n="navContact">Contact</b></a>
+        <a href="#education"><span>04</span><b data-i18n="navEducation">Education</b></a>
+        <a href="#contact"><span>05</span><b data-i18n="navContact">Contact</b></a>
+        <a href="#photography"><span>06</span><b data-i18n="hobbiesLabel">Hobbies</b></a>
       </nav>
     </header>
 
@@ -98,20 +98,6 @@
         </div>
       </section>
 
-      <section class="section" id="photography" aria-labelledby="photography-title" hidden>
-        <h2 class="section-label" id="photography-title" data-i18n="filmTitle">Film photography</h2>
-        <div class="film-grid" data-film-grid></div>
-        <nav class="film-pages" aria-label="Gallery pages" data-film-pages hidden>
-          <button type="button" data-film-prev data-i18n="filmPrevious">Previous</button>
-          <span data-film-count aria-live="polite"></span>
-          <button type="button" data-film-next data-i18n="filmNext">Next</button>
-        </nav>
-        <dialog class="film-dialog" data-film-dialog aria-labelledby="film-caption">
-          <button type="button" data-film-close data-i18n="filmClose">Close</button>
-          <figure><img alt="" /><figcaption id="film-caption"></figcaption></figure>
-        </dialog>
-      </section>
-
       <section class="section skills-section" id="skills" aria-labelledby="skills-title">
         <p class="section-label reveal" data-i18n="skillsLabel">Skills</p>
         <h2 class="section-intro reveal" id="skills-title" data-i18n="skillsTitle">A compact stack for production AI.</h2>
@@ -132,15 +118,30 @@
           <article><span data-i18n="certified">Certified</span><div><h3>CEH · Microsoft AZ-900</h3><p data-i18n="certifications">Certified Ethical Hacker · Azure Fundamentals</p></div></article>
         </div>
       </section>
-    </main>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <p class="section-label" data-i18n="contactLabel">Contact</p>
+        <h2 id="contact-title" data-i18n="contactTitle">Let’s build something useful.</h2>
+        <p data-i18n="contactDescription">AI/ML roles, RAG systems, applied agents, or just a good engineering conversation.</p>
+        <a class="email-link" href="mailto:angadfzr123@gmail.com">angadfzr123@gmail.com <span>↗</span></a>
+        <div class="social-links"><a href="https://www.linkedin.com/in/angad-sodhi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/sodhi-007" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <p class="section-label" data-i18n="contactLabel">Contact</p>
-      <h2 id="contact-title" data-i18n="contactTitle">Let’s build something useful.</h2>
-      <p data-i18n="contactDescription">AI/ML roles, RAG systems, applied agents, or just a good engineering conversation.</p>
-      <a class="email-link" href="mailto:angadfzr123@gmail.com">angadfzr123@gmail.com <span>↗</span></a>
-      <div class="social-links"><a href="https://www.linkedin.com/in/angad-sodhi/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/sodhi-007" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-    </section>
+      <section class="section" id="photography" aria-labelledby="photography-title" hidden>
+        <h2 class="section-label" id="photography-title" data-i18n="hobbiesLabel">Hobbies</h2>
+        <h3 class="section-intro" data-i18n="hobbiesTitle">What I do in my free time</h3>
+        <p class="section-description" data-i18n="filmIntro">I like how a photograph can bring back details I thought I’d forgotten. Sometimes it’s the light through the trees or the way a familiar skyline looked that day. I took these photos with my 65-year-old Rolleiflex film camera. They’re a few moments I wanted to remember and share.</p>
+        <div class="film-grid" data-film-grid></div>
+        <nav class="film-pages" aria-label="Gallery pages" data-i18n-aria-label="filmPagesLabel" data-film-pages hidden>
+          <button type="button" data-film-prev data-i18n="filmPrevious">Previous</button>
+          <span data-film-count aria-live="polite"></span>
+          <button type="button" data-film-next data-i18n="filmNext">Next</button>
+        </nav>
+        <dialog class="film-dialog" data-film-dialog aria-label="Photo viewer" data-i18n-aria-label="filmViewerLabel">
+          <button type="button" data-film-close data-i18n="filmClose">Close</button>
+          <img alt="" />
+        </dialog>
+      </section>
+    </main>
 
     <footer><span>© <b data-year></b> Angad Singh Sodhi</span><span>Montreal, QC</span></footer>
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 848" width="800" height="848" font-family="Inter, Arial, sans-serif"><title>Angad AI portfolio system architecture</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5E5E5E"/></marker></defs><rect width="800" height="848" fill="#FFFFFF"/>
+<rect x="60" y="40" width="300" height="84" rx="10" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1.5"/><text x="210.0" y="76" text-anchor="middle" font-size="21" font-weight="600" fill="#2C2C2C">Visitor browser</text><text x="210.0" y="103" text-anchor="middle" font-size="17" fill="#444444">Site and chat, EN/FR</text>
+<rect x="440" y="40" width="300" height="84" rx="10" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1.5"/><text x="590.0" y="76" text-anchor="middle" font-size="21" font-weight="600" fill="#2C2C2C">Owner portal</text><text x="590.0" y="103" text-anchor="middle" font-size="17" fill="#444444">Password login</text>
+<path d="M210 124V178" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
+<path d="M590 124V178" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="180" width="740" height="330" rx="16" fill="#FAFAFA" stroke="#878787" stroke-width="1.5"/><text x="60" y="216" font-size="21" font-weight="600" fill="#2C2C2C">Node.js server on Render</text>
+<rect x="60" y="240" width="300" height="84" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/><text x="210.0" y="276" text-anchor="middle" font-size="21" font-weight="600" fill="#3C3489">Chat API</text><text x="210.0" y="303" text-anchor="middle" font-size="17" fill="#534AB7">Streams over SSE</text>
+<rect x="440" y="240" width="300" height="84" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/><text x="590.0" y="276" text-anchor="middle" font-size="21" font-weight="600" fill="#3C3489">Owner API</text><text x="590.0" y="303" text-anchor="middle" font-size="17" fill="#534AB7">Edits and uploads</text>
+<path d="M210 324V384" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
+<path d="M590 324V384" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="386" width="300" height="84" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/><text x="210.0" y="422" text-anchor="middle" font-size="21" font-weight="600" fill="#3C3489">RAG retrieval</text><text x="210.0" y="449" text-anchor="middle" font-size="17" fill="#534AB7">Hybrid rank, top 5</text>
+<rect x="440" y="386" width="300" height="84" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/><text x="590.0" y="422" text-anchor="middle" font-size="21" font-weight="600" fill="#3C3489">Knowledge store</text><text x="590.0" y="449" text-anchor="middle" font-size="17" fill="#534AB7">PDF, DOCX, text</text>
+<path d="M440 428H362" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
+<path d="M210 470V568" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
+<path d="M590 472V568" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="60" y="570" width="300" height="84" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/><text x="210.0" y="606" text-anchor="middle" font-size="21" font-weight="600" fill="#085041">OpenAI API</text><text x="210.0" y="633" text-anchor="middle" font-size="17" fill="#0F6E56">Chat and embeddings</text>
+<rect x="440" y="570" width="300" height="84" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/><text x="590.0" y="606" text-anchor="middle" font-size="21" font-weight="600" fill="#085041">Turso (libSQL)</text><text x="590.0" y="633" text-anchor="middle" font-size="17" fill="#0F6E56">Persistent storage</text>
+<path d="M210 724V690H400" fill="none" stroke="#5E5E5E" stroke-width="2"/>
+<path d="M590 724V690H400" fill="none" stroke="#5E5E5E" stroke-width="2"/>
+<path d="M400 690V512" fill="none" stroke="#5E5E5E" stroke-width="2" marker-end="url(#a)"/>
+<rect x="60" y="724" width="300" height="84" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/><text x="210.0" y="760" text-anchor="middle" font-size="21" font-weight="600" fill="#085041">GitHub Actions</text><text x="210.0" y="787" text-anchor="middle" font-size="17" fill="#0F6E56">RAG evaluation</text>
+<rect x="440" y="724" width="300" height="84" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/><text x="590.0" y="760" text-anchor="middle" font-size="21" font-weight="600" fill="#085041">UptimeRobot</text><text x="590.0" y="787" text-anchor="middle" font-size="17" fill="#0F6E56">Checks every 5 minutes</text>
+</svg>

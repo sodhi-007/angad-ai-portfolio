@@ -18,33 +18,7 @@ This is **retrieval-augmented generation (RAG)**. Uploading the profile PDF make
 
 ## System architecture
 
-```mermaid
-flowchart TB
-    visitor["Visitor browser<br/>Site and chat, EN/FR"]
-    owner["Owner portal<br/>Password login"]
-
-    subgraph render["Node.js server on Render"]
-        chat["Chat API<br/>Streams over SSE"]
-        admin["Owner API<br/>Edits and uploads"]
-        rag["RAG retrieval<br/>Hybrid rank, top 5"]
-        store["Knowledge store<br/>PDF, DOCX, text"]
-    end
-
-    openai["OpenAI API<br/>Chat and embeddings"]
-    turso[("Turso (libSQL)<br/>Persistent storage")]
-    actions["GitHub Actions<br/>RAG evaluation"]
-    uptime["UptimeRobot<br/>Checks every 5 minutes"]
-
-    visitor --> chat
-    owner --> admin
-    chat --> rag
-    admin --> store
-    store --> rag
-    rag --> openai
-    store <--> turso
-    actions --> render
-    uptime --> render
-```
+![System architecture: visitors and the owner reach one Node.js server on Render. Chat uses RAG retrieval and the OpenAI API. The owner API writes to a knowledge store saved in Turso, which feeds retrieval. GitHub Actions and UptimeRobot call the live server.](docs/architecture.png)
 
 ### What runs where?
 

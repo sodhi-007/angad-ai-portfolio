@@ -16,6 +16,36 @@ Suppose a visitor asks **“What did Angad do at CIMA+?”**
 
 This is **retrieval-augmented generation (RAG)**. Uploading the profile PDF makes its text searchable once enabled. Updating a source changes the evidence available for future answers without retraining the model.
 
+## System architecture
+
+```mermaid
+flowchart TB
+    visitor["Visitor browser<br/>Site and chat, EN/FR"]
+    owner["Owner portal<br/>Password login"]
+
+    subgraph render["Node.js server on Render"]
+        chat["Chat API<br/>Streams over SSE"]
+        admin["Owner API<br/>Edits and uploads"]
+        rag["RAG retrieval<br/>Hybrid rank, top 5"]
+        store["Knowledge store<br/>PDF, DOCX, text"]
+    end
+
+    openai["OpenAI API<br/>Chat and embeddings"]
+    turso[("Turso (libSQL)<br/>Persistent storage")]
+    actions["GitHub Actions<br/>RAG evaluation"]
+    uptime["UptimeRobot<br/>Checks every 5 minutes"]
+
+    visitor --> chat
+    owner --> admin
+    chat --> rag
+    admin --> store
+    store --> rag
+    rag --> openai
+    store <--> turso
+    actions --> render
+    uptime --> render
+```
+
 ### What runs where?
 
 | Part | Its job |
@@ -24,6 +54,7 @@ This is **retrieval-augmented generation (RAG)**. Uploading the profile PDF make
 | Owner portal and storage | The owner edits the site, uploads knowledge, and reads evaluation results. Turso keeps hosted edits, uploads, the photo, and the published report across restarts. Local development uses JSON and SQLite. |
 | GitHub Actions | Runs the benchmark against the deployed chatbot. It captures the actual answer and the passages the chatbot retrieved for each question. |
 | Evidently and the judge model | The open-source Evidently Python library sends this project’s grading instructions and evidence to a separate model, OpenAI’s `gpt-4o-mini` by default. The scoring script turns its judgments into numbers. This setup runs on the GitHub runner without an Evidently Cloud account. [Evidently’s judge guide](https://docs.evidentlyai.com/metrics/customize_llm_judge) |
+| UptimeRobot | Loads the homepage every 5 minutes so Render’s free tier does not put the site to sleep, and reports downtime. It is configured in UptimeRobot, outside this repository. |
 
 ## Does every evaluation use the same dataset?
 
